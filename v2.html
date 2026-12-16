@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BLOX LIFE V2 - El.LHAJ</title>
+<style>body{font-family:Arial;background:#0f172a;color:white;text-align:center;margin:0;padding:15px}h1{color:#facc15;font-size:38px}.box{background:white;color:#111;border-radius:20px;padding:18px;max-width:430px;margin:10px auto}.card{background:#f1f5f9;border-radius:15px;padding:12px;margin:10px 0;text-align:left}button{width:100%;font-size:17px;padding:12px;border:0;border-radius:12px;background:#facc15;font-weight:bold;margin:4px 0}button.vip{background:#a855f7;color:white}button.green{background:#22c55e;color:white}.badge{background:gold;padding:3px 10px;border-radius:20px;font-weight:bold}</style></head>
+<body>
+<h1>🧱 BLOX LIFE V2</h1><p>Bienvenue <b>El.LHAJ</b> <span id="vipBadge"></span></p>
+<div class="box"><div style="font-size:70px">🤴</div><h2>El.LHAJ</h2>
+<p>Niveau : <b id="niv">2</b> | Argent : <b id="argent">7000</b> $</p>
+<p id="msg">Choisis ton aventure !</p>
+<p>🏠 Maison : <b id="maison">Aucune</b><br>🚗 Voiture : <b id="voiture">Aucune</b><br>🛋️ Meubles : <b id="meubles">0</b></p>
+<button onclick="travail()">💰 TRAVAILLER +500$</button>
+<button onclick="aventure()">🌍 AVENTURE +800$</button>
+<div class="card"><b>🏠 MAISON - 10000$</b><br>Achete ta maison pour débloquer la boutique !<button class="green" onclick="acheter('maison')">ACHETER MAISON</button></div>
+<div class="card"><b>🚗 VOITURE - 5000$</b><button onclick="acheter('voiture')">ACHETER VOITURE</button></div>
+<div class="card"><b>🏎️ SUPER VOITURE - 15000$</b><button onclick="acheter('super')">ACHETER SUPER VOITURE</button></div>
+<div class="card"><b>🛋️ BOUTIQUE MEUBLES</b><br>Besoin d'une maison !<button onclick="acheter('meuble')">ACHETER MEUBLE - 1000$</button></div>
+<div class="card"><b>👑 PASSE VIP - 20000$</b><br>Gagne 2X plus !<button class="vip" onclick="acheter('vip')">ACHETER VIP</button></div>
+</div>
+<script>
+let argent=7000,niv=2,vip=false,maison=false,voiture="Aucune",meubles=0;
+function maj(){document.getElementById('argent').innerText=argent;document.getElementById('niv').innerText=niv;document.getElementById('maison').innerText=maison?"Oui - Villa El.LHAJ 🏠":"Aucune";document.getElementById('voiture').innerText=voiture;document.getElementById('meubles').innerText=meubles;document.getElementById('vipBadge').innerText=vip?"👑 VIP":"";}
+function travail(){let g=vip?1000:500;argent+=g;document.getElementById('msg').innerText='Bravo ! +'+g+'$ 💰';maj();}
+function aventure(){let g=vip?1600:800;argent+=g;niv++;document.getElementById('msg').innerText='Aventure réussie ! +'+g+'$ et +1 Niveau 🌍';maj();}
+function acheter(t){if(t=='maison'){if(argent>=10000){argent-=10000;maison=true;document.getElementById('msg').innerText='Félicitations ! Tu as ta MAISON ! 🏠 Boutique débloquée !';}else{document.getElementById('msg').innerText='Il te faut 10000$ pour la maison !';}}
+if(t=='voiture'){if(argent>=5000){argent-=5000;voiture="Voiture 🚗";document.getElementById('msg').innerText='Bravo ! Tu as ta VOITURE ! 🚗';}else{document.getElementById('msg').innerText='Il te faut 5000$ !';}}
+if(t=='super'){if(argent>=15000){argent-=15000;voiture="Super Voiture 🏎️";document.getElementById('msg').innerText='WOW Super Voiture ! 🏎️';}else{document.getElementById('msg').innerText='Il te faut 15000$ !';}}
+if(t=='meuble'){if(!maison){document.getElementById('msg').innerText='Achète d’abord ta MAISON pour acheter des meubles !';}else if(argent>=1000){argent-=1000;meubles++;document.getElementById('msg').innerText='Meuble acheté ! Ta maison est plus belle 🛋️';}else{document.getElementById('msg').innerText='Il te faut 1000$ !';}}
+if(t=='vip'){if(argent>=20000){argent-=20000;vip=true;document.getElementById('msg').innerText='Tu es VIP ! 👑 Tu gagnes 2X plus maintenant !';}else{document.getElementById('msg').innerText='Il te faut 20000$ pour VIP !';}}
+maj();}
+</script></body></html>
