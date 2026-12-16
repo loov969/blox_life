@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOX LIFE - Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0a0a0a;color:white;padding:15px}
+.header{display:flex;justify-content:space-between;max-width:900px;margin:auto}
+.header h1{font-size:24px} .header h1 span{color:#00ff88}
+.badge{background:#00ff88;color:black;padding:6px 12px;border-radius:20px;font-weight:900;font-size:12px}
+.welcome{max-width:900px;margin:20px auto;background:#00ff88;color:black;padding:20px;border-radius:20px}
+.grid{max-width:900px;margin:auto;display:flex;gap:15px;flex-wrap:wrap}
+.card{flex:1;min-width:250px;background:#151515;border:1px solid #222;border-radius:20px;padding:20px}
+.big{font-size:32px;font-weight:900} .green{color:#00ff88} .gold{color:#FFD700}
+.btn{width:100%;padding:14px;margin-top:12px;border:none;border-radius:12px;font-weight:900;cursor:pointer}
+.btn-green{background:#00ff88} .btn-dark{background:#222;color:white;border:1px solid #333}
+.item{display:flex;justify-content:space-between;background:#222;padding:12px;border-radius:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="header"><h1>BLOX <span>LIFE</span></h1><div class="badge">EL.LHAJ • NIVEAU 1</div></div>
+<div class="welcome"><h2>Salut El.LHAJ 👋</h2><p>Mécanicien • Dakar • ID BLOX-6606</p></div>
+<p id="msg" style="text-align:center;color:#00ff88;font-weight:bold;margin:10px"></p>
+<div class="grid">
+<div class="card"><h3>💰 MON ARGENT</h3><div class="big green" id="argent">5 000 $</div><button class="btn btn-green" onclick="travailler()">🛠️ TRAVAILLER (+500 $)</button><button class="btn btn-dark" onclick="braquer()">😈 TENTER UN COUP</button></div>
+<div class="card"><h3>⭐ NIVEAU</h3><div class="big">Niveau <span id="niveau">1</span></div><p id="xpText">XP : 0 / 100</p></div>
+<div class="card"><h3>🏠 MAISON</h3><div class="big gold">Pas encore</div><button class="btn btn-green" onclick="acheterMaison()">ACHETER STUDIO 15 000 $</button></div>
+</div>
+<div class="grid" style="margin-top:15px">
+<div class="card"><h3>🚗 GARAGE</h3><div class="item"><b>🛵 Scooter Jakarta</b><b>2 500 $</b></div><button class="btn btn-green" onclick="acheterVoiture('Scooter Jakarta',2500)">ACHETER SCOOTER</button><div class="item"><b>🚗 Golf 4</b><b>8 000 $</b></div><button class="btn btn-green" onclick="acheterVoiture('Golf 4',8000)">ACHETER GOLF 4</button><div id="mesVoitures"></div></div>
+<div class="card"><h3>🏆 CLASSEMENT</h3><div class="item"><b>1. 👑 El.LHAJ</b><b id="monArgentClass">5 000 $</b></div><div class="item"><b>2. Modou Fall</b><b>4 200 $</b></div><div class="item"><b>3. Awa Diallo</b><b>3 800 $</b></div></div>
+</div>
+<script>
+let argent=5000,xp=0,niveau=1;
+function update(){document.getElementById('argent').innerText=argent.toLocaleString()+" $";document.getElementById('monArgentClass').innerText=argent.toLocaleString()+" $";document.getElementById('niveau').innerText=niveau;document.getElementById('xpText').innerText="XP : "+xp+" / 100";}
+function travailler(){argent+=500;xp+=20;if(xp>=100){xp=0;niveau++;alert("🎉 NIVEAU "+niveau);}document.getElementById('msg').innerText="✅ +500 $ !";update();}
+function braquer(){if(Math.random()>0.5){argent+=1000;document.getElementById('msg').innerText="😈 Coup réussi +1000 $";}else{argent-=500;if(argent<0)argent=0;document.getElementById('msg').innerText="🚨 Raté -500 $";}update();}
+function acheterVoiture(n,p){if(argent<p){alert("Pas assez !");return;}argent-=p;document.getElementById('mesVoitures').innerHTML+="<div class='item'><b>✅ "+n+"</b><b>À TOI</b></div>";update();}
+function acheterMaison(){if(argent<15000){alert("Il te faut 15 000 $");return;}argent-=15000;alert("🏠 Maison achetée !");update();}
+update();
+</script>
+</body>
+</html>
