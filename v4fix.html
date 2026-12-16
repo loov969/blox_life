@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ville Fix</title>
+<style>body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:10px}.box{background:white;color:#111;border-radius:20px;padding:12px;max-width:450px;margin:auto}.city{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.b{border-radius:15px;padding:15px;color:white;font-weight:bold}button{width:100%;padding:11px;border:0;border-radius:12px;background:#facc15;font-weight:bold;margin:4px 0}</style></head>
+<body><h1>VILLE DE EL.LHAJ</h1><div class="box">
+<p>Argent : <b id="argent">1000</b> $ | Niv : <b id="niv">2</b></p>
+<p id="msg">Appuie sur un batiment !</p>
+<div class="city">
+<div class="b" style="background:#22c55e" onclick="go(1)">MAISON</div>
+<div class="b" style="background:#ef4444" onclick="go(2)">CASINO</div>
+<div class="b" style="background:#f59e0b" onclick="go(3)">BOUTIQUE</div>
+<div class="b" style="background:#3b82f6" onclick="go(4)">GARAGE</div>
+<div class="b" style="background:#a855f7" onclick="go(5)">ECOLE</div>
+<div class="b" style="background:#eab308;color:#111" onclick="go(6)">BANQUE</div>
+</div>
+<div id="place" style="background:#f1f5f9;border-radius:15px;padding:12px;margin:10px 0"></div>
+</div>
+<script>
+let argent=1000,niv=2;
+function maj(){document.getElementById("argent").innerText=argent;document.getElementById("niv").innerText=niv;}
+function go(n){
+let h="";
+if(n==1){h="TA MAISON<br><button onclick=\"buyHome()\">Acheter Maison 10000</button>";}
+if(n==2){h="CASINO<br><button onclick=\"pari(500)\">MISER 500 Gagner 1000</button><button onclick=\"pari(1000)\">MISER 1000 Gagner 2500</button>";}
+if(n==3){h="BOUTIQUE<br><button onclick=\"buyB()\">Acheter Nike 1500</button>";}
+if(n==4){h="GARAGE<br><button onclick=\"buyC()\">Acheter Voiture 5000</button>";}
+if(n==5){h="ECOLE<br><button onclick=\"ecole()\">ETUDIER +1 Niveau</button>";}
+if(n==6){h="BANQUE<br><button onclick=\"daily()\">Reclamer 1000 si tu as 0</button>";}
+document.getElementById("place").innerHTML=h;
+document.getElementById("msg").innerText="Tu es au batiment "+n;
+}
+function pari(m){if(argent<m){document.getElementById("msg").innerText="Pas assez";return;}argent-=m;if(Math.random()<0.45){let g=m==500?1000:2500;argent+=g;document.getElementById("msg").innerText="TU AS GAGNE +"+g;}else{document.getElementById("msg").innerText="TU AS PERDU -"+m;}maj();}
+function buyHome(){if(argent<10000){document.getElementById("msg").innerText="Il faut 10000";return;}argent-=10000;document.getElementById("msg").innerText="Maison achetee";maj();}
+function buyC(){if(argent<5000){document.getElementById("msg").innerText="Il faut 5000";return;}argent-=5000;document.getElementById("msg").innerText="Voiture achetee";maj();}
+function buyB(){if(argent<1500){document.getElementById("msg").innerText="Il faut 1500";return;}argent-=1500;document.getElementById("msg").innerText="Nike achete";maj();}
+function ecole(){niv++;document.getElementById("msg").innerText="Tu as etudie +1 Niveau";maj();}
+function daily(){if(argent>0){document.getElementById("msg").innerText="Tu as encore argent";return;}argent=1000;document.getElementById("msg").innerText="Banque +1000";maj();}
+go(1);
+</script></body></html>
