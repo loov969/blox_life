@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BLOX LIFE V4 - Ville GTA</title>
+<style>body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:10px}h1{color:#facc15;margin:5px}.box{background:white;color:#111;border-radius:20px;padding:12px;max-width:460px;margin:auto}.city{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}.bld{border-radius:15px;padding:14px 5px;font-size:13px;font-weight:bold;cursor:pointer;color:white}.road{background:#334155}.house{background:#22c55e}.shop{background:#f59e0b}.casino{background:#ef4444}.garage{background:#3b82f6}.park{background:#10b981}.school{background:#a855f7}.hospital{background:#ec4899}.bank{background:#eab308;color:#111}.card{background:#f1f5f9;border-radius:15px;padding:12px;margin:8px 0;text-align:left}button{width:100%;padding:11px;border:0;border-radius:12px;background:#facc15;font-weight:bold;margin:3px 0}button.red{background:#ef4444;color:white}button.green{background:#22c55e;color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid button{background:#e2e8f0}</style></head>
+<body>
+<h1>🏙️ VILLE DE EL.LHAJ</h1><p>Comme GTA - Vue d'en haut</p>
+<div class="box">
+<p>🤴 <b>El.LHAJ</b> | 💰 <b id="argent">1000</b>$ | Niv <b id="niv">2</b> | <span id="look">Afro + Nike</span></p>
+<p id="msg">Tu es dans la ville ! Appuie sur un bâtiment !</p>
+<div class="city">
+<div class="bld house" onclick="go('maison')">🏠<br>MAISON<br><span id="m1">Aucune</span></div>
+<div class="bld road" onclick="go('rue')">🛣️<br>RUE<br>🚶 Marcher</div>
+<div class="bld shop" onclick="go('boutique')">🏪<br>BOUTIQUE<br>👕 Vêtements</div>
+<div class="bld casino" onclick="go('casino')">🎰<br>CASINO<br>💰 Parier</div>
+<div class="bld park" onclick="go('parc')">🏞️<br>PARC<br>🤴 TOI ICI</div>
+<div class="bld garage" onclick="go('garage')">🚗<br>GARAGE<br><span id="v1">Aucune</span></div>
+<div class="bld school" onclick="go('ecole')">🏫<br>ÉCOLE<br>📚 Étudier</div>
+<div class="bld hospital" onclick="go('hopital')">🏥<br>HÔPITAL<br>❤️ Soigner</div>
+<div class="bld bank" onclick="go('banque')">🏦<br>BANQUE<br>💳 1000$ / jour</div>
+</div>
+<div id="place"></div>
+<div class="card"><b>👕 BOUTIQUE RAPIDE</b><div class="grid">
+<button onclick="buy('Nike',1500)">Nike - 1500$</button>
+<button onclick="buy('Jordan',2500)">Jordan - 2500$</button>
+<button onclick="buy('Gucci',5000)">Gucci - 5000$</button>
+<button onclick="buy('L. Vuitton',5000)">L.Vuitton - 5000$</button></div></div>
+</div>
+<script>
+let argent=1000,niv=2,maison='Aucune',voiture='Aucune',look='Afro + Nike',last='';
+function maj(){document.getElementById('argent').innerText=argent;document.getElementById('niv').innerText=niv;document.getElementById('look').innerText=look;document.getElementById('m1').innerText=maison;document.getElementById('v1').innerText=voiture;}
+function go(p){
+let h='';
+if(p=='maison')h='<b>🏠 TA MAISON</b><br>'+maison+'<br><button class="green" onclick="buyHome()">Acheter Maison - 10000$</button>';
+if(p=='rue')h='<b>🛣️ RUE DE LA VILLE</b><br>Tu marches dans la ville... Tu vois des voitures, des gens, des magasins ! 🚗🏃<br><button onclick="marche()">MARCHER + découvrir (Gratuit)</button>';
+if(p=='boutique')h='<b>🏪 BOUTIQUE</b><br>Bienvenue ! Choisis tes vêtements en bas 👇';
+if(p=='casino')h='<b>🎰 CASINO</b><br>Tente ta chance !<button class="red" onclick="pari(500)">MISER 500 → Gagner 1000</button><button class="red" onclick="pari(1000)">MISER 1000 → Gagner 2500</button>';
+if(p=='parc')h='<b>🏞️ PARC</b><br>Tu te reposes dans le parc. Belle vue sur la ville ! 🌳';
+if(p=='garage')h='<b>🚗 GARAGE</b><br>'+voiture+'<br><button onclick="buyCar()">
