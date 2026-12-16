@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BLOX LIFE V3 - Ville El.LHAJ</title>
+<style>body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:12px}h1{color:#facc15}.box{background:white;color:#111;border-radius:20px;padding:15px;max-width:450px;margin:auto}.card{background:#f1f5f9;border-radius:15px;padding:12px;margin:8px 0;text-align:left}button{width:100%;padding:11px;border:0;border-radius:12px;background:#facc15;font-weight:bold;margin:3px 0}button.purple{background:#a855f7;color:white}button.green{background:#22c55e;color:white}button.red{background:#ef4444;color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid button{background:#e2e8f0}</style></head>
+<body>
+<h1>🏙️ BLOX LIFE V3</h1><p>Ville de <b>El.LHAJ</b></p>
+<div class="box">
+<div style="font-size:70px" id="avatar">🤴</div>
+<p><b id="look">Afro + Nike + Jordan 1</b></p>
+<p>Niveau : <b id="niv">2</b> | Argent : <b id="argent">1000</b> 💰</p>
+<p id="msg">Bienvenue dans ta ville !</p>
+<p>🏠 <span id="maison">Aucune</span> | 🚗 <span id="voiture">Aucune</span> | 👑 <span id="vip">Non VIP</span></p>
+
+<div class="card"><b>🎰 TENTER TA CHANCE - Pari</b><br>Tu mises, tu gagnes ou tu perds !<br>
+<button class="red" onclick="pari(500)">MISER 500 → Gagner 1000</button>
+<button class="red" onclick="pari(1000)">MISER 1000 → Gagner 2500</button>
+<button class="red" onclick="pari(2000)">MISER 2000 → Gagner 5000</button>
+<button class="green" onclick="daily()">🎁 SI TU AS 0$ : Réclamer 1000$ du lendemain</button></div>
+
+<div class="card"><b>👕 BOUTIQUE VÊTEMENTS - MARQUES</b><div class="grid">
+<button onclick="buyLook('Nike',1500)">Nike - 1500$</button>
+<button onclick="buyLook('Adidas',1500)">Adidas - 1500$</button>
+<button onclick="buyLook('Jordan',2500)">Jordan - 2500$</button>
+<button onclick="buyLook('Louis Vuitton',5000)">L. Vuitton - 5000$</button>
+<button onclick="buyLook('Gucci',5000)">Gucci - 5000$</button>
+<button onclick="buyLook('Supreme',3000)">Supreme - 3000$</button></div></div>
+
+<div class="card"><b>💇 COUPE DE CHEVEUX</b><div class="grid">
+<button onclick="hair('Afro',500)">Afro - 500$</button>
+<button onclick="hair('Dread',800)">Dread - 800$</button>
+<button onclick="hair('Taper Fade',700)">Taper - 700$</button>
+<button onclick="hair('Tresses',900)">Tresses - 900$</button></div></div>
+
+<div class="card"><b>👟 CHAUSSURES</b><div class="grid">
+<button onclick="shoe('Jordan 1',1200)">Jordan 1 - 1200$</button>
+<button onclick="shoe('Air Force',1000)">Air Force - 1000$</button>
+<button onclick="shoe('Yeezy',2000)">Yeezy - 2000$</button>
+<button onclick="shoe('Nike TN',1800)">Nike TN - 1800$</button></div></div>
+
+<div class="card"><b>💎 ACCESSOIRES</b><div class="grid">
+<button onclick="acc('👑 Couronne',2000)">👑 Couronne - 2000$</button>
+<button onclick="acc('🕶️ Lunettes',800)">🕶️ Lunettes - 800$</button>
+<button onclick="acc('⌚ Montre',1500)">⌚ Montre - 1500$</button>
+<button onclick="acc('💎 Chaîne',2500)">💎 Chaîne - 2500$</button></div></div>
+
+<div class="card"><b>🏠 MAISON - 10000$</b><button class="green" onclick="buyHome()">ACHETER MAISON</button>
+<b>🚗 VOITURE - 5000$</b><button onclick="buyCar()">ACHETER VOITURE</button>
+<b>👑 VIP - 20000$</b><button class="purple" onclick="buyVip()">ACHETER VIP</button></div>
+</div>
+<script>
+let s=JSON.parse(localStorage.getItem('bloxV3')||'{"argent":1000,"niv":2,"look":"Afro + Nike + Jordan 1","maison":"Aucune","voiture":"Aucune","vip":"Non VIP","lastDaily":""}');
+let argent=s.argent,niv=s.niv,look=s.look,maison=s.maison,voiture=s.voiture,vip=s.vip,lastDaily=s.lastDaily;
+let curHair='Afro',curBrand='Nike',curShoe='Jordan 1',curAcc='👑';
+function save(){localStorage.setItem('bloxV3',JSON.stringify({argent,niv,look,maison,voiture,vip,lastDaily}));}
+function maj(){document.getElementById('argent').innerText=argent;document.getElementById('niv').innerText=niv;document.getElementById('look').innerText=look;document.getElementById('maison').innerText=maison;document.getElementById('voiture').innerText=voiture;document.getElementById('vip').innerText=vip;save();}
+function pari(m){if(argent<m){document.getElementById('msg').innerText='Tu n’as pas assez ! Il te faut '+m+'$';return;}
+argent-=m;let win=Math.random()<0.45;if(win){let gain=m==500?1000:m==1000?2500:5000;argent+=gain;niv++;document.getElementById('msg').innerText='TU AS GAGNÉ ! +'+gain+'$ 🎉';}else{document.getElementById('msg').innerText='TU AS PERDU -'+m+'$ 😭 Tente encore !';if(argent==0)document.getElementById('msg').innerText+=' Tu as 0$ ! Reviens demain pour 1000$.';}maj();}
+function daily(){if(argent>0){document.getElementById('msg').innerText='Tu as encore de l’argent ! Tu ne peux réclamer que si tu as 0$.';return;}let today=new Date().toDateString();if(lastDaily==today){document.getElementById('msg').innerText='Tu as déjà pris tes 1000$ aujourd’hui ! Reviens demain.';return;}lastDaily=today;argent=1000;document.getElementById('msg').innerText='Cadeau du lendemain : +1000$ 🎁 Joue bien !';maj();}
+function buyLook(b,p){if(argent<p){document.getElementById('msg').innerText='Il te faut '+p+'$ pour '+b;return;}argent-=p;curBrand=b;look=curHair+' + '+curBrand+' + '+curShoe+' '+curAcc;document.getElementById('msg').innerText='Nouveau style : '+b+' 🔥';maj();}
+function hair(h,p){if(argent<p){document.getElementById('msg').innerText='Il te faut '+p+'$';return;}argent-=p;curHair=h;look=curHair+' + '+curBrand+' + '+curShoe+' '+curAcc;document.getElementById('msg').innerText='Nouvelle coupe : '+h+' 💇';maj();}
+function shoe(sh,p){if(argent<p){document.getElementById('msg').innerText='Il te faut '+p+'$';return;}argent-=p;curShoe=sh;look=curHair+' + '+curBrand+' + '+curShoe+' '+curAcc;document.getElementById('msg').innerText='Nouvelles chaussures : '+sh+' 👟';maj();}
+function acc(a,p){if(argent<p){document.getElementById('msg').innerText='Il te faut '+p+'$';return;}argent-=p;curAcc=a;document.getElementById('avatar').innerText=a.split(' ')[0];look=curHair+' + '+curBrand+' + '+curShoe+' '+curAcc;document.getElementById('msg').innerText='Nouvel accessoire : '+a+' 💎';maj();}
+function buyHome(){if(argent<10000){document.getElementById('msg').innerText='Il te faut 10000$ pour la maison !';return;}argent-=10000;maison='Villa El.LHAJ 🏠';document.getElementById('msg').innerText='Félicitations ! Maison achetée 🏠';maj();}
+function buyCar(){if(argent<5000){document.getElementById('msg').innerText='Il te faut 5000$ !';return;}argent-=5000;voiture='Voiture 🚗';document.getElementById('msg').innerText='Voiture achetée 🚗';maj();}
+function buyVip(){if(argent<20000){document.getElementById('msg').innerText='Il te faut 20000$ pour VIP !';return;}argent-=20000;vip='VIP 👑';document.getElementById('msg').innerText='Tu es VIP ! 👑';maj();}
+maj();
+</script></body></html>
