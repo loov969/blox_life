@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EL SNAP</title>
+<style>body{font-family:Arial;background:#111;color:white;text-align:center;padding:10px}.box{background:white;color:#111;border-radius:20px;padding:12px;max-width:450px;margin:auto}button{width:100%;padding:12px;border:0;border-radius:12px;background:#fffc00;font-weight:bold;margin:5px 0}.card{background:#f1f5f9;border-radius:15px;padding:10px;margin:8px 0;text-align:left}.top{display:flex;justify-content:space-between}</style></head>
+<body><h1>👻 EL SNAP</h1><div class="box">
+<div class="top"><b>EL.LHAJ</b><b id="argent">0</b></div>
+<p id="msg">Bienvenue sur EL SNAP</p>
+<button onclick="show(1)">📸 STORIES</button>
+<button onclick="show(2)">👥 ABONNEMENTS</button>
+<button onclick="show(3)">⭐ EL SNAP+</button>
+<button onclick="show(4)">💰 PORTEFEUILLE</button>
+<div id="place"></div>
+</div>
+<script>
+let argent=parseInt(localStorage.getItem("snap_argent")||"1000");
+let abos=JSON.parse(localStorage.getItem("snap_abos")||"[]");
+let stories=JSON.parse(localStorage.getItem("snap_stories")||"[]");
+function save(){localStorage.setItem("snap_argent",argent);localStorage.setItem("snap_abos",JSON.stringify(abos));localStorage.setItem("snap_stories",JSON.stringify(stories));maj();}
+function maj(){document.getElementById("argent").innerText=argent+" F";}
+function show(n){
+let h="";
+if(n==1){h="<b>STORIES</b><br>";if(stories.length==0){h+="Aucune story. Poste la premiere !";}else{stories.forEach(function(s){h+="<div class=card>"+s+"</div>";});}h+="<button onclick=\"poster()\">POSTER MA STORY</button>";}
+if(n==2){h="<b>ABONNEMENTS</b><br>";let gens=["MODOU","FATOU","IBRA","AWA","OUSMANE"];gens.forEach(function(g){let ok=abos.includes(g);h+="<div class=card>"+g+" "+(ok?"✅ ABONNE":"")+"<button onclick=\"abon('"+g+"')\">"+(ok?"SE DESABONNER":"S ABONNER")+"</button></div>";});}
+if(n==3){h="<b>EL SNAP+ ⭐</b><br>1000 F / mois<br>- Badge OR<br>- Qui a vu ta story<br>- Stories en avance<br><button onclick=\"plus()\">PRENDRE EL SNAP+ 1000F</button>";}
+if(n==4){h="<b>PORTEFEUILLE</b><br>Tu as "+argent+" F<br><button onclick=\"gain()\">GAGNER +500 F Pub</button><button onclick=\"reset()\">RESET</button>";}
+document.getElementById("place").innerHTML=h;
+}
+function poster(){let t=prompt("Ta story :");if(!t){return;}stories.push("EL.LHAJ : "+t);save();show(1);document.getElementById("msg").innerText="Story postee !";}
+function abon(g){if(abos.includes(g)){abos=abos.filter(function(x){return x!==g;});}else{abos.push(g);}save();show(2);document.getElementById("msg").innerText="Abonnement mis a jour";}
+function plus(){if(argent<1000){document.getElementById("msg").innerText="Pas assez, va gagner dans Portefeuille";return;}argent-=1000;save();document.getElementById("msg").innerText="TU AS EL SNAP+ ⭐";show(3);}
+function gain(){argent+=500;save();document.getElementById("msg").innerText="+500 F gagne !";show(4);}
+function reset(){if(confirm("Tout effacer ?")){localStorage.clear();location.reload();}}
+maj();show(1);
+</script></body></html>
