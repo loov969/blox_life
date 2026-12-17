@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ville V5</title>
+<style>body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:10px}.box{background:white;color:#111;border-radius:20px;padding:12px;max-width:450px;margin:auto}.city{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.b{border-radius:15px;padding:15px;color:white;font-weight:bold}button{width:100%;padding:11px;border:0;border-radius:12px;background:#facc15;font-weight:bold;margin:4px 0}</style></head>
+<body><h1>VILLE DE EL.LHAJ - V5</h1><div class="box">
+<p>Argent : <b id="argent">0</b> $ | Niv : <b id="niv">2</b></p>
+<p id="msg">Chargement...</p>
+<div class="city">
+<div class="b" style="background:#22c55e" onclick="go(1)">MAISON</div>
+<div class="b" style="background:#ef4444" onclick="go(2)">CASINO</div>
+<div class="b" style="background:#f59e0b" onclick="go(3)">BOUTIQUE</div>
+<div class="b" style="background:#3b82f6" onclick="go(4)">GARAGE</div>
+<div class="b" style="background:#a855f7" onclick="go(5)">ECOLE</div>
+<div class="b" style="background:#eab308;color:#111" onclick="go(6)">BANQUE</div>
+</div>
+<div id="place" style="background:#f1f5f9;border-radius:15px;padding:12px;margin:10px 0"></div>
+<button onclick="resetGame()" style="background:#ddd">RESET TOUT (recommencer a zero)</button>
+</div>
+<script>
+let argent=localStorage.getItem("v5_argent");
+let niv=localStorage.getItem("v5_niv");
+let lastDaily=localStorage.getItem("v5_daily")||"";
+if(argent===null){argent=1000;niv=2;}
+argent=parseInt(argent);niv=parseInt(niv);
+function save(){localStorage.setItem("v5_argent",argent);localStorage.setItem("v5_niv",niv);localStorage.setItem("v5_daily",lastDaily);maj();}
+function maj(){document.getElementById("argent").innerText=argent;document.getElementById("niv").innerText=niv;}
+function go(n){
+let h="";
+if(n==1){h="TA MAISON<br><button onclick=\"buyHome()\">Acheter Maison 10000</button>";}
+if(n==2){h="CASINO<br><button onclick=\"pari(500)\">MISER 500 Gagner 1000</button><button onclick=\"pari(1000)\">MISER 1000 Gagner 2500</button>";}
+if(n==3){h="BOUTIQUE<br><button onclick=\"buyB()\">Acheter Nike 1500</button>";}
+if(n==4){h="GARAGE<br><button onclick=\"buyC()\">Acheter Voiture 5000</button>";}
+if(n==5){h="ECOLE<br><button onclick=\"ecole()\">ETUDIER +1 Niveau</button>";}
+if(n==6){h="BANQUE<br>Si tu as 0$, tu peux reclamer 1000$ mais 1 fois par jour seulement !<br><button onclick=\"daily()\">RECLAMER AIDE BANQUE</button>";}
+document.getElementById("place").innerHTML=h;
+document.getElementById("msg").innerText="Tu es au batiment "+n;
+}
+function pari(m){if(argent<m){document.getElementById("msg").innerText="Pas assez. Va a la BANQUE si tu as 0";return;}argent-=m;if(Math.random()<0.45){let g=m==500?1000:2500;argent+=g;document.getElementById("msg").innerText="TU AS GAGNE +"+g;}else{document.getElementById("msg").innerText="TU AS PERDU -"+m+" Il te reste "+argent;}save();}
+function buyHome(){if(argent<10000){document.getElementById("msg").innerText="Il faut 10000";return;}argent-=10000;document.getElementById("msg").innerText="Maison achetee";save();}
+function buyC(){if(argent<5000){document.getElementById("msg").innerText="Il faut 5000";return;}argent-=5000;document.getElementById("msg").innerText="Voiture achetee";save();}
+function buyB(){if(argent<1500){document.getElementById("msg").innerText="Il faut 1500";return;}argent-=1500;document.getElementById("msg").innerText="Nike achete";save();}
+function ecole(){niv++;document.getElementById("msg").innerText="Tu as etudie +1 Niveau";save();}
+function daily(){
+let today=new Date().toDateString();
+if(argent>0){document.getElementById("msg").innerText="Tu as encore "+argent+"$. Tu ne peux reclamer que si tu as 0.";return;}
+if(lastDaily==today){document.getElementById("msg").innerText="Tu as deja reclame aujourd hui. Reviens DEMAIN !";return;}
+argent=1000;lastDaily=today;document.getElementById("msg").innerText="Banque +1000$. A demain !";save();
+}
+function resetGame(){if(confirm("Tout effacer et recommencer a 1000 ?")){localStorage.removeItem("v5_argent");localStorage.removeItem("v5_niv");localStorage.removeItem("v5_daily");location.reload();}}
+maj();go(1);document.getElementById("msg").innerText="Sauvegarde active. Actualise, ton argent reste !";
+</script></body></html>
