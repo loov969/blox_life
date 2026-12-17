@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EL BET - Tous Championnats</title>
+<style>body{font-family:Arial;background:#0a7a42;color:white;text-align:center;padding:10px}.box{background:white;color:#111;border-radius:20px;padding:12px;max-width:500px;margin:auto}.m{background:#f1f5f9;border-radius:12px;padding:10px;margin:6px 0;text-align:left}button{padding:8px;border:0;border-radius:10px;background:#facc15;font-weight:bold;margin:3px}.champ{background:#111;color:white;padding:8px;border-radius:10px;margin-top:12px}</style></head>
+<body><h1>⚽ EL BET - MONDIAL</h1><div class="box">
+<p>Solde : <b id="solde">0</b> $ | <span id="msg">Choisis ton championnat !</span></p>
+Mise : <input id="mise" type="number" value="100" style="width:80px;padding:8px">
+<div id="list"></div>
+<button onclick="daily()" style="width:100%;padding:12px">BANQUE +1000 si 0 (1x / jour)</button>
+</div>
+<script>
+let argent=localStorage.getItem("elbet2_argent");
+let lastDaily=localStorage.getItem("elbet2_daily")||"";
+if(argent===null){argent=1000;}argent=parseInt(argent);
+let data=[
+["🇸🇳 SENEGAL LIGUE 1",[["MBOUR vs JARAARF","1.90","3.20","3.80"],["DAKAR vs PIKINE","2.10","3.10","3.30"],["TEUNGUETH vs GUEDIAWAYE","2.00","3.20","3.50"]]],
+["🇫🇷 LIGUE 1 FRANCE",[["PSG vs MARSEILLE","1.60","4.00","5.00"],["LYON vs LILLE","2.40","3.20","2.90"],["MONACO vs NICE","2.20","3.30","3.10"]]],
+["🇪🇸 LA LIGA",[["REAL vs BARCA","2.00","3.60","3.40"],["ATLETICO vs SEVILLE","2.10","3.20","3.30"],["VALENCE vs BILBAO","2.50","3.10","2.80"]]],
+["🏴󐁧󐁢󐁥󐁮󐁧󐁿 PREMIER LEAGUE",[["MAN CITY vs ARSENAL","2.20","3.30","3.10"],["LIVERPOOL vs CHELSEA","2.40","3.20","2.90"],["MAN UTD vs TOTTENHAM","2.60","3.20","2.60"]]],
+["🇮🇹 SERIE A",[["INTER vs JUVENTUS","2.50","3.10","2.80"],["MILAN vs NAPOLI","2.70","3.20","2.50"],["ROMA vs LAZIO","2.40","3.10","2.90"]]],
+["🇩🇪 BUNDESLIGA",[["BAYERN vs DORTMUND","1.60","4.00","5.00"],["LEVERKUSEN vs LEIPZIG","2.30","3.40","2.90"]]],
+["🇸🇦 ARABIE SAOUDITE",[["AL NASSR vs AL HILAL","2.30","3.40","2.90"],["AL ITTIHAD vs AL AHLI","2.50","3.10","2.80"]]],
+["🌍 LIGUE DES CHAMPIONS",[["REAL vs MAN CITY","2.50","3.40","2.60"],["PSG vs BAYERN","2.80","3.30","2.40"],["BARCA vs INTER","2.60","3.30","2.50"]]],
+["🌍 CAN AFRIQUE",[["SENEGAL vs MAROC","2.10","3.10","3.20"],["NIGERIA vs COTE D IVOIRE","2.60","3.10","2.60"],["CAMEROUN vs GHANA","2.70","3.20","2.50"]]],
+["🌍 COUPE DU MONDE",[["FRANCE vs BRESIL","2.50","3.20","2.70"],["ARGENTINE vs ESPAGNE","2.60","3.20","2.60"],["ANGLETERRE vs ALLEMAGNE","2.80","3.10","2.50"]]]
+];
+function save(){localStorage.setItem("elbet2_argent",argent);localStorage.setItem("elbet2_daily",lastDaily);document.getElementById("solde").innerText=argent;}
+function render(){
+let h="";
+data.forEach(function(c){
+h+="<div class=champ>"+c[0]+"</div>";
+c[1].forEach(function(m){
+h+="<div class=m><b>"+m[0]+"</b><br><button onclick=\"bet('"+m[0]+"',"+m[1]+")\">1 : "+m[1]+"</button><button onclick=\"bet('"+m[0]+"',"+m[2]+")\">N : "+m[2]+"</button><button onclick=\"bet('"+m[0]+"',"+m[3]+")\">2 : "+m[3]+"</button></div>";
+});
+});
+document.getElementById("list").innerHTML=h;
+}
+function bet(nom,cote){
+let mise=parseInt(document.getElementById("mise").value||0);
+if(mise<=0||argent<mise){document.getElementById("msg").innerText="Pas assez !";return;}
+argent-=mise;
+if(Math.random()<0.45){let g=Math.floor(mise*cote);argent+=g;document.getElementById("msg").innerText="GAGNE ! +"+g+"$ sur "+nom;}
+else{document.getElementById("msg").innerText="PERDU -"+mise+"$ sur "+nom;}
+save();
+}
+function daily(){
+let today=new Date().toDateString();
+if(argent>0){document.getElementById("msg").innerText="Tu as encore "+argent+"$";return;}
+if(lastDaily==today){document.getElementById("msg").innerText="Deja reclame. Reviens DEMAIN !";return;}
+argent=1000;lastDaily=today;document.getElementById("msg").innerText="Banque +1000$";save();
+}
+save();render();
+</script></body></html>
